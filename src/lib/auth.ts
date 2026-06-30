@@ -56,11 +56,34 @@ export function sessionCookieOptions() {
   };
 }
 
+async function getDevBypassSession(): Promise<SessionUser | null> {
+  if (process.env.NODE_ENV === "production" || process.env.DEV_SKIP_AUTH !== "true") {
+    return null;
+  }
+  const user = await prisma.user.findUnique({
+    where: { email: "demo@flonkstack.io" },
+    include: { memberships: { include: { organization: true } } },
+  });
+  const membership = user?.memberships[0];
+  if (!user || !membership) return null;
+  return {
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    organizationId: membership.organizationId,
+    organizationSlug: membership.organization.slug,
+    role: membership.role,
+  };
+}
+
 export async function getSession(): Promise<SessionUser | null> {
   const cookieStore = await cookies();
-  const token = cookieStore.get("spotship_session")?.value;
-  if (!token) return null;
-  return verifyToken(token);
+  const token = cookieStore.get("flonkstack_session")?.value;
+  if (token) {
+    const session = verifyToken(token);
+    if (session) return session;
+  }
+  return getDevBypassSession();
 }
 
 export async function requireSession(): Promise<SessionUser> {

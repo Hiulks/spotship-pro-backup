@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * SpotShip Cron Worker
+ * Flonkstack Cron Worker
  * Run: npm run cron
  * Processes scheduled jobs every minute
  */

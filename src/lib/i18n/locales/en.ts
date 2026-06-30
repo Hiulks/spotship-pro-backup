@@ -6,7 +6,7 @@ export const en = {
     save: "Save",
     cancel: "Cancel",
     loading: "Loading...",
-    demo: "Demo: demo@spotship.io / demo1234",
+    demo: "Demo: demo@flonkstack.io / demo1234",
   },
   login: {
     title: "Sign in",
@@ -25,7 +25,7 @@ export const en = {
     feat1: "1-click snapshots & cloning",
     feat2: "White-label ready for resale",
     feat3: "Enterprise API + webhooks",
-    copyright: "© 2026 SpotShip Pro. Built for agencies.",
+    copyright: "© 2026 Flonkstack Pro. Built for agencies.",
   },
   register: {
     title: "Create account",

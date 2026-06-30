@@ -67,7 +67,7 @@ export async function POST(req: NextRequest) {
     organization: membership.organization,
   });
 
-  response.cookies.set("spotship_session", token, sessionCookieOptions());
+  response.cookies.set("flonkstack_session", token, sessionCookieOptions());
 
   return response;
 }

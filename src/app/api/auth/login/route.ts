@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { signToken, verifyPassword, sessionCookieOptions } from "@/lib/auth";
 
+const DEMO_EMAIL = "demo@flonkstack.io";
+
 export async function POST(req: NextRequest) {
   const { email, password } = await req.json();
+  const normalizedEmail =
+    email?.toLowerCase() === "demo@spotship.io" ? DEMO_EMAIL : email?.toLowerCase();
 
   const user = await prisma.user.findUnique({
-    where: { email },
+    where: { email: normalizedEmail },
     include: { memberships: { include: { organization: true } } },
   });
 
@@ -33,7 +37,7 @@ export async function POST(req: NextRequest) {
     organization: membership.organization,
   });
 
-  response.cookies.set("spotship_session", token, sessionCookieOptions());
+  response.cookies.set("flonkstack_session", token, sessionCookieOptions());
 
   return response;
 }

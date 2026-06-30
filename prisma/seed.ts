@@ -3,13 +3,24 @@ import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
+const DEMO_EMAIL = "demo@flonkstack.io";
+const LEGACY_DEMO_EMAIL = "demo@spotship.io";
+
 async function main() {
   const passwordHash = await bcrypt.hash("demo1234", 12);
 
+  const legacy = await prisma.user.findUnique({ where: { email: LEGACY_DEMO_EMAIL } });
+  if (legacy) {
+    await prisma.user.update({
+      where: { id: legacy.id },
+      data: { email: DEMO_EMAIL, passwordHash, name: "Demo User", role: "owner" },
+    });
+  }
+
   const user = await prisma.user.upsert({
-    where: { email: "demo@spotship.io" },
-    update: {},
-    create: { email: "demo@spotship.io", passwordHash, name: "Demo User", role: "owner" },
+    where: { email: DEMO_EMAIL },
+    update: { passwordHash, name: "Demo User", role: "owner" },
+    create: { email: DEMO_EMAIL, passwordHash, name: "Demo User", role: "owner" },
   });
 
   let org = await prisma.organization.findFirst({ where: { slug: "demo" } });
@@ -24,8 +35,13 @@ async function main() {
         saasConfig: { create: { enabled: true, resellerName: "Demo Agency", maxSubAccounts: 100 } },
       },
     });
-    await prisma.membership.create({ data: { userId: user.id, organizationId: org.id, role: "owner" } });
   }
+
+  await prisma.membership.upsert({
+    where: { userId_organizationId: { userId: user.id, organizationId: org.id } },
+    update: { role: "owner" },
+    create: { userId: user.id, organizationId: org.id, role: "owner" },
+  });
 
   const orgId = org.id;
 
@@ -215,7 +231,7 @@ async function main() {
   }
 
   console.log("Seed complete!");
-  console.log("Login: demo@spotship.io / demo1234");
+  console.log("Login: demo@flonkstack.io / demo1234");
   console.log("Org slug: demo");
   console.log("Form: /form/demo/contact");
   console.log("Funnel: /funnel/demo/lead-gen");

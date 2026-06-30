@@ -8,7 +8,7 @@ export const pt: LocaleDict = {
     save: "Salvar",
     cancel: "Cancelar",
     loading: "Carregando...",
-    demo: "Demo: demo@spotship.io / demo1234",
+    demo: "Demo: demo@flonkstack.io / demo1234",
   },
   login: {
     title: "Entrar",
@@ -27,7 +27,7 @@ export const pt: LocaleDict = {
     feat1: "Snapshots e clonagem em 1 clique",
     feat2: "White-label pronto para revenda",
     feat3: "API empresarial + webhooks",
-    copyright: "© 2026 SpotShip Pro. Feito para agências.",
+    copyright: "© 2026 Flonkstack Pro. Feito para agências.",
   },
   register: {
     title: "Criar conta",

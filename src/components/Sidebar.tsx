@@ -64,7 +64,7 @@ export function Sidebar() {
         <Link href="/dashboard" className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 font-bold">S</div>
           <div>
-            <div className="font-semibold">SpotShip</div>
+            <div className="font-semibold">Flonkstack</div>
             <div className="text-xs text-slate-400">Ship clients instantly</div>
           </div>
         </Link>

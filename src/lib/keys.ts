@@ -1,17 +1,17 @@
 import fs from "fs";
 import path from "path";
 
-const DEFAULT_HOME_KEYS = path.join(process.env.HOME || "/home/spotship", ".spotship", "keys");
+const DEFAULT_HOME_KEYS = path.join(process.env.HOME || "/home/flonkstack", ".flonkstack", "keys");
 
 const USB_CANDIDATES = [
-  "/media/spotship/keys",
-  "/mnt/usb/spotship-keys",
-  "/run/media/spotship/keys",
+  "/media/flonkstack/keys",
+  "/mnt/usb/flonkstack-keys",
+  "/run/media/flonkstack/keys",
   DEFAULT_HOME_KEYS,
 ];
 
 export function resolveKeysDir(): string {
-  if (process.env.SPOTSHIP_KEYS_DIR) return process.env.SPOTSHIP_KEYS_DIR;
+  if (process.env.FLONKSTACK_KEYS_DIR) return process.env.FLONKSTACK_KEYS_DIR;
   for (const dir of USB_CANDIDATES) {
     if (fs.existsSync(path.join(dir, "jwt.secret"))) return dir;
   }

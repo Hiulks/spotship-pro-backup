@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Initialize SpotShip secrets on USB or home keys directory.
+# Initialize Flonkstack secrets on USB or home keys directory.
 # Usage: ./scripts/usb-keys-init.sh [/path/to/keys]
 set -euo pipefail
 
-KEYS_DIR="${1:-${SPOTSHIP_KEYS_DIR:-$HOME/.spotship/keys}}"
-BACKUP_DIR="${SPOTSHIP_KEYS_BACKUP:-$HOME/backups/spotship-keys}"
+KEYS_DIR="${1:-${FLONKSTACK_KEYS_DIR:-$HOME/.flonkstack/keys}}"
+BACKUP_DIR="${FLONKSTACK_KEYS_BACKUP:-$HOME/backups/flonkstack-keys}"
 
 mkdir -p "$KEYS_DIR" "$BACKUP_DIR"
 chmod 700 "$KEYS_DIR" "$BACKUP_DIR"
@@ -26,7 +26,7 @@ done
 
 # Encrypted backup tarball (password = your LUKS/USB passphrase at deploy time)
 STAMP=$(date +%Y%m%d-%H%M%S)
-ARCHIVE="$BACKUP_DIR/spotship-keys-$STAMP.tar.gz"
+ARCHIVE="$BACKUP_DIR/flonkstack-keys-$STAMP.tar.gz"
 tar -czf "$ARCHIVE" -C "$(dirname "$KEYS_DIR")" "$(basename "$KEYS_DIR")"
 chmod 600 "$ARCHIVE"
 echo "[backup] $ARCHIVE"
@@ -34,7 +34,7 @@ echo ""
 echo "Keys directory: $KEYS_DIR"
 echo "Set in .env:"
 echo "  KEYS_FROM_USB=true"
-echo "  SPOTSHIP_KEYS_DIR=$KEYS_DIR"
+echo "  FLONKSTACK_KEYS_DIR=$KEYS_DIR"
 echo ""
 echo "Copy keys to USB: mount LUKS volume, then:"
-echo "  cp -a $KEYS_DIR/* /mnt/usb/spotship-keys/"
+echo "  cp -a $KEYS_DIR/* /mnt/usb/flonkstack-keys/"

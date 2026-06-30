@@ -32,7 +32,7 @@ const WEAK_SECRETS = new Set([
   "dev-secret",
   "change-me-in-production",
   "change-me-in-production-min-32-chars",
-  "spotship-dev-secret-change-in-production",
+  "flonkstack-dev-secret-change-in-production",
 ]);
 
 export function isWeakSecret(value: string | undefined): boolean {
@@ -47,7 +47,7 @@ export function assertJwtSecret(): void {
   const secret = process.env.JWT_SECRET || "";
   if (process.env.NODE_ENV === "production" && isWeakSecret(secret)) {
     throw new Error(
-      "[security] JWT_SECRET is missing or too weak. Set a 32+ char random value (USB: ~/.spotship/keys/jwt.secret)."
+      "[security] JWT_SECRET is missing or too weak. Set a 32+ char random value (USB: ~/.flonkstack/keys/jwt.secret)."
     );
   }
   if (process.env.NODE_ENV !== "production" && isWeakSecret(secret)) {

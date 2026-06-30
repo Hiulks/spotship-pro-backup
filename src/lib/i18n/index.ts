@@ -6,7 +6,7 @@ export type Locale = "en" | "es" | "pt";
 
 export const locales: Record<Locale, LocaleDict> = { en, es, pt };
 
-export const LOCALE_STORAGE_KEY = "spotship_locale";
+export const LOCALE_STORAGE_KEY = "flonkstack_locale";
 
 export function getNested(obj: Record<string, unknown>, path: string): string {
   const parts = path.split(".");

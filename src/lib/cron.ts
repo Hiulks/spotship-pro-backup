@@ -94,6 +94,7 @@ export async function runDueCronJobs() {
   const jobs = await prisma.cronJob.findMany({ where: { status: "active" } });
   const results = [];
   for (const job of jobs) {
+    if (!isJobDue(job.schedule, job.lastRunAt)) continue;
     const result = await runCronJob(job.id);
     results.push({ jobId: job.id, name: job.name, ...result });
   }

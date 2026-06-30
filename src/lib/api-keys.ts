@@ -2,7 +2,7 @@ import crypto from "crypto";
 import { prisma } from "./db";
 
 export function generateApiKey(): { key: string; prefix: string; hash: string } {
-  const key = `ss_${crypto.randomBytes(24).toString("hex")}`;
+  const key = `fs_${crypto.randomBytes(24).toString("hex")}`;
   const prefix = key.slice(0, 10);
   const hash = crypto.createHash("sha256").update(key).digest("hex");
   return { key, prefix, hash };

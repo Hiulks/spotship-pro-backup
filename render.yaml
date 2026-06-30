@@ -1,0 +1,50 @@
+# Render Blueprint — Flonkstack Pro
+# Docs: docs/EQUIPO-DEPLOY-COMPLETO.md
+databases:
+  - name: flonkstack-db
+    plan: free
+    databaseName: flonkstack
+    user: flonkstack
+
+services:
+  - type: web
+    name: flonkstack-web
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npx prisma generate && npx prisma db push && npm run db:seed && npm run build
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: flonkstack-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: KEYS_FROM_USB
+        value: "false"
+      - key: ALLOW_OPEN_REGISTRATION
+        value: "false"
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+
+  - type: cron
+    name: flonkstack-cron
+    runtime: node
+    plan: free
+    schedule: "* * * * *"
+    buildCommand: npm ci
+    startCommand: curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" "$NEXT_PUBLIC_APP_URL/api/cron/tick"
+    envVars:
+      - key: CRON_SECRET
+        fromService:
+          name: flonkstack-web
+          type: web
+          envVarKey: CRON_SECRET
+      - key: NEXT_PUBLIC_APP_URL
+        fromService:
+          name: flonkstack-web
+          type: web
+          envVarKey: NEXT_PUBLIC_APP_URL

@@ -34,7 +34,7 @@ export default function LoginPage() {
 
   const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
     resolver: zodResolver(schema),
-    defaultValues: { email: "demo@spotship.io", password: "demo1234" },
+    defaultValues: { email: "demo@flonkstack.io", password: "demo1234" },
   });
 
   async function onSubmit(data: FormData) {
@@ -72,7 +72,7 @@ export default function LoginPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600">
               <Sparkles className="h-5 w-5 text-white" />
             </div>
-            <span className="text-xl font-bold">SpotShip Pro</span>
+            <span className="text-xl font-bold">Flonkstack Pro</span>
           </div>
           <LanguageSwitcher />
         </div>
@@ -113,7 +113,7 @@ export default function LoginPage() {
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600">
               <Sparkles className="h-6 w-6 text-white" />
             </div>
-            <h1 className="text-2xl font-bold">SpotShip Pro</h1>
+            <h1 className="text-2xl font-bold">Flonkstack Pro</h1>
           </div>
 
           <Card className="glass gradient-border border-0 shadow-2xl shadow-primary/10">

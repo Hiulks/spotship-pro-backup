@@ -66,7 +66,7 @@ export default function IntegrationsPage() {
 
       <Card className="mb-8">
         <h3 className="font-medium text-white">REST API v1 — GET / POST / PUT / DELETE</h3>
-        <p className="mt-2 text-sm text-slate-400">Use session cookie or <code className="text-indigo-400">Authorization: Bearer ss_...</code></p>
+        <p className="mt-2 text-sm text-slate-400">Use session cookie or <code className="text-indigo-400">Authorization: Bearer fs_...</code></p>
         <pre className="mt-4 overflow-x-auto rounded-lg bg-slate-950 p-4 text-xs text-slate-400">
 {`# List contacts
 curl ${typeof window !== "undefined" ? window.location.origin : ""}/api/v1/contacts -H "Authorization: Bearer YOUR_KEY"

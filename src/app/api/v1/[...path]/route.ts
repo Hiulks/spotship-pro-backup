@@ -21,7 +21,7 @@ async function resolveAuth(req: NextRequest): Promise<ApiContext | null> {
     if (record) {
       return {
         id: "api-key",
-        email: "api@spotship.local",
+        email: "api@flonkstack.local",
         name: record.name,
         organizationId: record.organizationId,
         organizationSlug: "",

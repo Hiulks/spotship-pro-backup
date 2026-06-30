@@ -24,7 +24,7 @@ function fail(name: string, detail?: string) {
 }
 
 async function main() {
-  console.log("\n=== SpotShip Flow Verification ===\n");
+  console.log("\n=== Flonkstack Flow Verification ===\n");
   console.log(`Base URL: ${BASE}\n`);
 
   // 1. Login
@@ -32,7 +32,7 @@ async function main() {
   const loginRes = await fetch(`${BASE}/api/auth/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: "demo@spotship.io", password: "demo1234" }),
+    body: JSON.stringify({ email: "demo@flonkstack.io", password: "demo1234" }),
   });
   const setCookies = typeof loginRes.headers.getSetCookie === "function"
     ? loginRes.headers.getSetCookie()

@@ -41,7 +41,7 @@ export default function SnapshotsPage() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `spotship-snapshot-${Date.now()}.json`;
+        a.download = `flonkstack-snapshot-${Date.now()}.json`;
         a.click();
       }
       load();

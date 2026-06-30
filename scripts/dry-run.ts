@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * SpotShip Dry-Run Test Suite
+ * Flonkstack Dry-Run Test Suite
  * Non-destructive checks + minimal write tests
  * Run: npm run test:dry-run
  */
@@ -37,7 +37,7 @@ async function testAuth() {
   const r = await req("/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: "demo@spotship.io", password: "demo1234" }),
+    body: JSON.stringify({ email: "demo@flonkstack.io", password: "demo1234" }),
   });
   const cookies = typeof r.headers.getSetCookie === "function" ? r.headers.getSetCookie() : [];
   cookie = cookies.map((c) => c.split(";")[0]).join("; ");
@@ -155,7 +155,7 @@ async function testBuildArtifact() {
 }
 
 async function main() {
-  console.log("=== SpotShip Dry-Run Test Suite ===");
+  console.log("=== Flonkstack Dry-Run Test Suite ===");
   console.log(`Target: ${BASE}\n`);
 
   try {

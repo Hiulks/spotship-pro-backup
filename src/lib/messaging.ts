@@ -41,7 +41,7 @@ export async function sendEmail(params: {
   if (transporter) {
     try {
       await transporter.sendMail({
-        from: process.env.SMTP_FROM || "noreply@spotship.local",
+        from: process.env.SMTP_FROM || "noreply@flonkstack.local",
         to: params.to,
         subject: params.subject,
         text: params.body,

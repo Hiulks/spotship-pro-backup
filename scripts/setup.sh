@@ -4,11 +4,19 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-echo "=== SpotShip Setup ==="
+echo "=== Flonkstack Setup ==="
 
 if [ ! -f .env ]; then
   cp .env.example .env
   echo "Created .env from .env.example"
+fi
+
+if ! echo "${DATABASE_URL:-}" | grep -q '^postgresql://'; then
+  echo ""
+  echo "WARNING: DATABASE_URL must be PostgreSQL."
+  echo "  Option A: npm run docker:up   (starts Postgres + app)"
+  echo "  Option B: set DATABASE_URL in .env to your Postgres instance"
+  echo ""
 fi
 
 echo "Installing dependencies..."
@@ -23,9 +31,8 @@ npm run build
 
 echo ""
 echo "=== Setup Complete ==="
-echo "Start:  npm run serve     # stable production (recommended)"
-echo "Dev:    npm run dev        # webpack dev server (no turbopack)"
-echo "Login:  demo@spotship.io / demo1234"
-echo "Verify: npm run verify"
-echo "Cron:   npm run cron (in separate terminal)"
+echo "Docker: npm run docker:up"
+echo "Start:  npm run serve"
+echo "Login:  demo@flonkstack.io / demo1234"
+echo "Deploy: docs/EQUIPO-DEPLOY-COMPLETO.md"
 echo ""

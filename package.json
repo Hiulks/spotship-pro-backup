@@ -1,5 +1,5 @@
 {
-  "name": "spotship-pro",
+  "name": "flonkstack-pro",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -21,7 +21,11 @@
     "keys:backup": "bash scripts/usb-keys-backup.sh",
     "cron": "tsx scripts/cron-worker.ts",
     "middleware": "node middleware-example/server.js",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f web",
+    "deploy:pack": "bash scripts/deploy-pack.sh"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

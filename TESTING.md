@@ -1,15 +1,15 @@
-# SpotShip — Run & Test Guide
+# Flonkstack — Run & Test Guide
 
 ## Quick Start (first time)
 
 ```bash
-cd /home/cody/spotship
+cd /home/cody/flonkstack-pro
 cp .env.example .env          # optional — works without Stripe/SMTP
 npm run setup                 # install + database + seed + build
 npm run dev                   # → http://localhost:3000
 ```
 
-**Login:** `demo@spotship.io` / `demo1234`
+**Login:** `demo@flonkstack.io` / `demo1234`
 
 ---
 
@@ -67,7 +67,7 @@ Open http://localhost:3000 and sign in. Click each sidebar item:
 # Login (save cookie)
 curl -c /tmp/ss.txt -X POST http://localhost:3000/api/auth/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"demo@spotship.io","password":"demo1234"}'
+  -d '{"email":"demo@flonkstack.io","password":"demo1234"}'
 
 # List contacts via REST v1
 curl -b /tmp/ss.txt http://localhost:3000/api/v1/contacts

@@ -85,7 +85,7 @@ export function AppSidebar() {
         </div>
         {!collapsed && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-w-0">
-            <div className="truncate font-bold tracking-tight">SpotShip</div>
+            <div className="truncate font-bold tracking-tight">Flonkstack</div>
             <div className="truncate text-[10px] text-muted-foreground">{t("nav.tagline")}</div>
           </motion.div>
         )}

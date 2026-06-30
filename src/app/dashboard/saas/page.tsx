@@ -23,7 +23,7 @@ export default function SaasPage() {
 
   return (
     <div>
-      <PageHeader title="SaaS Mode" description="Resell SpotShip to your own clients with sub-accounts" action={<Button onClick={save}>Save Config</Button>} />
+      <PageHeader title="SaaS Mode" description="Resell Flonkstack to your own clients with sub-accounts" action={<Button onClick={save}>Save Config</Button>} />
       <Card className="max-w-xl space-y-4">
         <label className="flex items-center gap-2 text-white">
           <input type="checkbox" checked={saas.enabled} onChange={(e) => setSaas({ ...saas, enabled: e.target.checked })} />

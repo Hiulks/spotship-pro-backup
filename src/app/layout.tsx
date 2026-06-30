@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SpotShip Pro — Ship Business Systems Instantly",
+  title: "Flonkstack Pro — Agency Platform",
   description: "Premium white-label platform for agencies. Funnels, CRM, automations, snapshots.",
 };
 

@@ -1,6 +1,6 @@
 /**
- * SpotShip Middleware Example
- * Receives webhooks from SpotShip and executes custom logic.
+ * Flonkstack Middleware Example
+ * Receives webhooks from Flonkstack and executes custom logic.
  *
  * Run: node middleware-example/server.js
  * Configure webhook URL: http://localhost:4000/webhook
@@ -56,6 +56,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`SpotShip middleware listening on http://localhost:${PORT}`);
+  console.log(`Flonkstack middleware listening on http://localhost:${PORT}`);
   console.log(`Webhook endpoint: http://localhost:${PORT}/webhook`);
 });

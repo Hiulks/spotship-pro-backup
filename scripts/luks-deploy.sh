@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LUKS fast-deploy helper — prepare USB for on-the-go SpotShip deploy.
+# LUKS fast-deploy helper — prepare USB for on-the-go Flonkstack deploy.
 # Requires: cryptsetup, root for luksFormat (run once per USB).
 #
 # Usage:
@@ -8,8 +8,8 @@
 #   ./scripts/luks-deploy.sh deploy                # copy keys + start app
 set -euo pipefail
 
-MAPPER_NAME="spotship_usb"
-MOUNT_POINT="${SPOTSHIP_USB_MOUNT:-/mnt/usb/spotship-keys}"
+MAPPER_NAME="flonkstack_usb"
+MOUNT_POINT="${FLONKSTACK_USB_MOUNT:-/mnt/usb/flonkstack-keys}"
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 cmd="${1:-help}"
@@ -39,21 +39,21 @@ case "$cmd" in
     echo "Unmounted and closed"
     ;;
   deploy)
-    KEYS_SRC="${SPOTSHIP_KEYS_DIR:-$HOME/.spotship/keys}"
+    KEYS_SRC="${FLONKSTACK_KEYS_DIR:-$HOME/.flonkstack/keys}"
     if [[ ! -d "$KEYS_SRC" ]]; then
       bash "$PROJECT_DIR/scripts/usb-keys-init.sh"
-      KEYS_SRC="$HOME/.spotship/keys"
+      KEYS_SRC="$HOME/.flonkstack/keys"
     fi
     TARGET="${MOUNT_POINT}"
     if mountpoint -q "$TARGET" 2>/dev/null; then
       mkdir -p "$TARGET"
       cp -a "$KEYS_SRC/." "$TARGET/"
       chmod 600 "$TARGET"/*
-      export SPOTSHIP_KEYS_DIR="$TARGET"
+      export FLONKSTACK_KEYS_DIR="$TARGET"
       export KEYS_FROM_USB=true
       echo "Keys deployed to $TARGET"
     else
-      export SPOTSHIP_KEYS_DIR="$KEYS_SRC"
+      export FLONKSTACK_KEYS_DIR="$KEYS_SRC"
       export KEYS_FROM_USB=true
       echo "USB not mounted — using $KEYS_SRC"
     fi

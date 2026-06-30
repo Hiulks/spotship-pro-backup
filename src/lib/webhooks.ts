@@ -27,7 +27,7 @@ export async function dispatchWebhooks(
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(signature ? { "X-SpotShip-Signature": signature } : {}),
+          ...(signature ? { "X-Flonkstack-Signature": signature } : {}),
         },
         body,
       });

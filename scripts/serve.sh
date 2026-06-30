@@ -20,5 +20,5 @@ if [ ! -d .next ]; then
   npm run build
 fi
 
-echo "Starting SpotShip Pro at http://$HOST:$PORT"
+echo "Starting Flonkstack Pro at http://$HOST:$PORT"
 exec npm start -- -H "$HOST" -p "$PORT"

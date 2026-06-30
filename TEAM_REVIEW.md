@@ -1,13 +1,13 @@
-# SpotShip Pro — Team Review Guide
+# Flonkstack Pro — Team Review Guide
 
 ## Repositories
 
 | Repo | Purpose |
 |------|---------|
-| [spotship-pro](https://github.com/Hiulks/spotship-pro) | **Main** — active development, security-hardened |
-| [spotship-pro-backup](https://github.com/Hiulks/spotship-pro-backup) | **Backup mirror** — same codebase snapshot for disaster recovery |
+| [flonkstack-pro](https://github.com/Hiulks/flonkstack-pro) | **Main** — active development, security-hardened |
+| [flonkstack-pro-backup](https://github.com/Hiulks/flonkstack-pro-backup) | **Backup mirror** — same codebase snapshot for disaster recovery |
 
-Local copies: `~/Documents/spotship-pro` and `~/Documents/spotship-pro-backup`
+Local copies: `~/Documents/flonkstack-pro` and `~/Documents/flonkstack-pro-backup`
 
 ## What to review
 
@@ -20,7 +20,7 @@ Local copies: `~/Documents/spotship-pro` and `~/Documents/spotship-pro-backup`
 
 ### API surface
 - Dashboard APIs: `/api/*` (session cookie)
-- REST v1: `/api/v1/*` (session or `Bearer ss_...`)
+- REST v1: `/api/v1/*` (session or `Bearer fs_...`)
 - Public: `/api/public/[orgSlug]/*` (forms, calendar)
 - Stripe webhook: `/api/stripe/webhook`
 
@@ -31,17 +31,17 @@ Local copies: `~/Documents/spotship-pro` and `~/Documents/spotship-pro-backup`
 ## Setup for reviewers
 
 ```bash
-git clone https://github.com/Hiulks/spotship-pro.git
-cd spotship-pro
+git clone https://github.com/Hiulks/flonkstack-pro.git
+cd flonkstack-pro
 cp .env.example .env
-npm run keys:init          # optional: ~/.spotship/keys
+npm run keys:init          # optional: ~/.flonkstack/keys
 npm run setup
 npm run serve              # http://127.0.0.1:3000
 npm run test:all
 npm run security:audit
 ```
 
-**Demo login:** `demo@spotship.io` / `demo1234` (change before production)
+**Demo login:** `demo@flonkstack.io` / `demo1234` (change before production)
 
 ## Checklist
 
@@ -54,5 +54,5 @@ npm run security:audit
 
 ## Not in repo (by design)
 
-- `.env`, `prisma/*.db`, `~/.spotship/keys/`, `data/outbox/*.json`
+- `.env`, `prisma/*.db`, `~/.flonkstack/keys/`, `data/outbox/*.json`
 - Store production secrets in Bitwarden per `docs/MANUAL-SETUP.md`

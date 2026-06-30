@@ -37,7 +37,7 @@ export default function WhiteLabelPage() {
         ))}
         <label className="flex items-center gap-2 text-sm text-slate-300">
           <input type="checkbox" checked={config.hidePoweredBy} onChange={(e) => setConfig({ ...config, hidePoweredBy: e.target.checked })} />
-          Hide &quot;Powered by SpotShip&quot;
+          Hide &quot;Powered by Flonkstack&quot;
         </label>
       </Card>
     </div>

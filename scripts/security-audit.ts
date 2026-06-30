@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * SpotShip Security Audit
+ * Flonkstack Security Audit
  * Scans .env, keys dir, gitignore, and common misconfigurations.
  * Run: npm run security:audit
  */
@@ -125,7 +125,7 @@ function walk(dir: string, fn: (f: string) => void) {
 
 function auditPermissions() {
   console.log("\n[4] File permissions");
-  for (const f of [".env", path.join(process.env.HOME || "", ".spotship/keys/jwt.secret")]) {
+  for (const f of [".env", path.join(process.env.HOME || "", ".flonkstack/keys/jwt.secret")]) {
     if (!fs.existsSync(f)) continue;
     const mode = fs.statSync(f).mode & 0o777;
     if (mode & 0o077) add("warn", `${f} is world/group readable (mode ${mode.toString(8)})`);
@@ -153,7 +153,7 @@ async function auditLive(base: string) {
 }
 
 async function main() {
-  console.log("=== SpotShip Security Audit ===");
+  console.log("=== Flonkstack Security Audit ===");
   auditEnv();
   auditKeysDir();
   auditCodePatterns();

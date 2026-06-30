@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Backup SpotShip keys from USB or home to encrypted archive.
+# Backup Flonkstack keys from USB or home to encrypted archive.
 # Usage: ./scripts/usb-keys-backup.sh [keys-dir] [backup-dir]
 set -euo pipefail
 
-KEYS_DIR="${1:-${SPOTSHIP_KEYS_DIR:-$HOME/.spotship/keys}}"
-BACKUP_DIR="${2:-${SPOTSHIP_KEYS_BACKUP:-$HOME/backups/spotship-keys}}"
+KEYS_DIR="${1:-${FLONKSTACK_KEYS_DIR:-$HOME/.flonkstack/keys}}"
+BACKUP_DIR="${2:-${FLONKSTACK_KEYS_BACKUP:-$HOME/backups/flonkstack-keys}}"
 STAMP=$(date +%Y%m%d-%H%M%S)
 
 if [[ ! -d "$KEYS_DIR" ]]; then
@@ -13,7 +13,7 @@ if [[ ! -d "$KEYS_DIR" ]]; then
 fi
 
 mkdir -p "$BACKUP_DIR"
-ARCHIVE="$BACKUP_DIR/spotship-keys-$STAMP.tar.gz"
+ARCHIVE="$BACKUP_DIR/flonkstack-keys-$STAMP.tar.gz"
 
 tar -czf "$ARCHIVE" -C "$(dirname "$KEYS_DIR")" "$(basename "$KEYS_DIR")"
 chmod 600 "$ARCHIVE"

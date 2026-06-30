@@ -1,6 +1,8 @@
-# SpotShip Pro — Guía manual de configuración y despliegue en producción
+# Flonkstack Pro — Guía manual de configuración y despliegue en producción
 
-Documentación extensiva para preparar, configurar y poner en vivo SpotShip Pro de forma manual.  
+> **Deploy PaaS (Render/Railway/Docker):** ver **[EQUIPO-DEPLOY-COMPLETO.md](./EQUIPO-DEPLOY-COMPLETO.md)** — guía descargable para el equipo con pasos completos.
+
+Documentación extensiva para preparar, configurar y poner en vivo Flonkstack Pro de forma manual.  
 Incluye variables de entorno, APIs, autenticación, usuarios, seguridad y checklist para Bitwarden.
 
 ---
@@ -44,8 +46,8 @@ Incluye variables de entorno, APIs, autenticación, usuarios, seguridad y checkl
 ## 2. Clonar e instalar
 
 ```bash
-git clone https://github.com/Hiulks/spotship-pro.git
-cd spotship-pro
+git clone https://github.com/Hiulks/flonkstack-pro.git
+cd flonkstack-pro
 cp .env.example .env
 npm run setup          # install + DB + seed + build
 npm run serve          # producción estable en http://127.0.0.1:3000
@@ -60,7 +62,7 @@ npm run serve          # producción estable en http://127.0.0.1:3000
 | `npm run test:all` | 45 dry-run + 8 flujos E2E |
 | `npm run cron` | Jobs en background (backups, sync) |
 
-**Login demo:** `demo@spotship.io` / `demo1234`
+**Login demo:** `demo@flonkstack.io` / `demo1234`
 
 ---
 
@@ -73,7 +75,7 @@ Copia `.env.example` a `.env` y completa cada sección.
 ```env
 # Base de datos
 # Desarrollo:  file:./dev.db
-# Producción:  postgresql://USER:PASSWORD@HOST:5432/spotship?schema=public
+# Producción:  postgresql://USER:PASSWORD@HOST:5432/flonkstack?schema=public
 DATABASE_URL="file:./dev.db"
 
 # Secreto JWT — mínimo 32 caracteres aleatorios en producción
@@ -188,14 +190,14 @@ npm run db:setup    # push schema + seed
 
 1. Crear base de datos:
    ```sql
-   CREATE DATABASE spotship;
-   CREATE USER spotship_user WITH PASSWORD 'password-seguro';
-   GRANT ALL PRIVILEGES ON DATABASE spotship TO spotship_user;
+   CREATE DATABASE flonkstack;
+   CREATE USER flonkstack_user WITH PASSWORD 'password-seguro';
+   GRANT ALL PRIVILEGES ON DATABASE flonkstack TO flonkstack_user;
    ```
 
 2. En `.env`:
    ```env
-   DATABASE_URL="postgresql://spotship_user:password-seguro@localhost:5432/spotship?schema=public"
+   DATABASE_URL="postgresql://flonkstack_user:password-seguro@localhost:5432/flonkstack?schema=public"
    ```
 
 3. Aplicar schema:
@@ -204,19 +206,19 @@ npm run db:setup    # push schema + seed
    npm run db:seed    # solo primera vez o entorno demo
    ```
 
-4. **Backups:** programar `pg_dump` diario o usar snapshots de SpotShip (Dashboard → Snapshots → Export).
+4. **Backups:** programar `pg_dump` diario o usar snapshots de Flonkstack (Dashboard → Snapshots → Export).
 
 ---
 
 ## 6. Autenticación y autorización
 
-SpotShip Pro usa **tres capas** de acceso:
+Flonkstack Pro usa **tres capas** de acceso:
 
 ### 6.1 Sesión web (dashboard)
 
 | Aspecto | Detalle |
 |---------|---------|
-| Mecanismo | Cookie `spotship_session` (HttpOnly, JWT) |
+| Mecanismo | Cookie `flonkstack_session` (HttpOnly, JWT) |
 | Duración | 7 días |
 | Login | `POST /api/auth/login` `{ email, password }` |
 | Logout | `POST /api/auth/logout` |
@@ -239,13 +241,13 @@ Para integraciones servidor-a-servidor.
 
 **Usar:**
 ```bash
-curl -H "Authorization: Bearer ss_abc123..." \
+curl -H "Authorization: Bearer fs_abc123..." \
   https://tu-dominio.com/api/v1/contacts
 ```
 
 | Detalle | Valor |
 |---------|-------|
-| Prefijo | `ss_` |
+| Prefijo | `fs_` |
 | Almacenamiento | Hash SHA-256 en DB (nunca el key plano) |
 | Scope | Organización del key |
 
@@ -274,7 +276,7 @@ Dashboard → Integrations → Add Webhook
 
 Eventos: `lead.created`, `form.submitted`, `payment.received`, `workflow.completed`, etc.
 
-Firma: header `X-Spotship-Signature`
+Firma: header `X-Flonkstack-Signature`
 
 ### 6.5 Rate limiting
 
@@ -287,14 +289,14 @@ Firma: header `X-Spotship-Signature`
 
 ### 7.1 Middleware externo (opcional)
 
-Repositorio: `spotship-middleware`
+Repositorio: `flonkstack-middleware`
 
 ```bash
-cd spotship-middleware
+cd flonkstack-middleware
 node server.js   # http://localhost:4000/webhook
 ```
 
-En SpotShip: Integrations → Webhook URL → `http://TU_SERVIDOR:4000/webhook`
+En Flonkstack: Integrations → Webhook URL → `http://TU_SERVIDOR:4000/webhook`
 
 ### 7.2 Cron jobs
 
@@ -317,7 +319,7 @@ Requiere `STRIPE_WEBHOOK_SECRET` en `.env`.
 
 | Campo | Valor |
 |-------|-------|
-| Email | `demo@spotship.io` |
+| Email | `demo@flonkstack.io` |
 | Password | `demo1234` |
 | Org slug | `demo` |
 | Formulario público | `/form/demo/contact` |
@@ -366,8 +368,8 @@ Requiere `STRIPE_WEBHOOK_SECRET` en `.env`.
 sudo apt update && sudo apt install -y nodejs npm postgresql nginx
 
 # 2. Clonar
-git clone https://github.com/Hiulks/spotship-pro.git
-cd spotship-pro
+git clone https://github.com/Hiulks/flonkstack-pro.git
+cd flonkstack-pro
 
 # 3. Configurar
 cp .env.example .env
@@ -380,12 +382,12 @@ npm run build
 
 # 5. Process manager
 npm install -g pm2
-pm2 start npm --name spotship -- start
-pm2 start npm --name spotship-cron -- run cron
+pm2 start npm --name flonkstack -- start
+pm2 start npm --name flonkstack-cron -- run cron
 pm2 save && pm2 startup
 
 # 6. Nginx reverse proxy
-# /etc/nginx/sites-available/spotship
+# /etc/nginx/sites-available/flonkstack
 # proxy_pass http://127.0.0.1:3000;
 # SSL con certbot
 ```
@@ -420,32 +422,32 @@ npm run test:all
 3. Enviar formulario público `/form/demo/contact`
 4. Ver contacto en CRM
 5. Exportar snapshot (20 secciones)
-6. Probar API key: `curl -H "Authorization: Bearer ss_..." /api/v1/contacts`
+6. Probar API key: `curl -H "Authorization: Bearer fs_..." /api/v1/contacts`
 
 ---
 
 ## 12. Almacenar secretos en Bitwarden
 
-Crear **carpeta** `SpotShip Pro — Producción` con estos items:
+Crear **carpeta** `Flonkstack Pro — Producción` con estos items:
 
 | Item Bitwarden | Campos a guardar |
 |----------------|------------------|
-| SpotShip — Core | `JWT_SECRET`, `DATABASE_URL`, `NEXT_PUBLIC_APP_URL` |
-| SpotShip — Stripe | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` |
-| SpotShip — SMTP | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` |
-| SpotShip — Twilio | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` |
-| SpotShip — Admin | email admin, password, org slug |
-| SpotShip — API Keys | keys generadas (una nota por cliente/integración) |
-| SpotShip — Servidor | IP, SSH user, puertos, paths de deploy |
+| Flonkstack — Core | `JWT_SECRET`, `DATABASE_URL`, `NEXT_PUBLIC_APP_URL` |
+| Flonkstack — Stripe | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` |
+| Flonkstack — SMTP | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` |
+| Flonkstack — Twilio | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM` |
+| Flonkstack — Admin | email admin, password, org slug |
+| Flonkstack — API Keys | keys generadas (una nota por cliente/integración) |
+| Flonkstack — Servidor | IP, SSH user, puertos, paths de deploy |
 
 **Plantilla de nota segura:**
 ```
-Proyecto: SpotShip Pro
+Proyecto: Flonkstack Pro
 Entorno: Producción
 URL: https://...
-Deploy path: /var/www/spotship-pro
-PM2: spotship, spotship-cron
-DB: PostgreSQL spotship @ host:5432
+Deploy path: /var/www/flonkstack-pro
+PM2: flonkstack, flonkstack-cron
+DB: PostgreSQL flonkstack @ host:5432
 Última rotación JWT: YYYY-MM-DD
 ```
 
@@ -460,7 +462,7 @@ Selector **EN | ES | PT** en:
 - Sidebar del dashboard (pie)
 
 Traduce: login, navegación, overview del dashboard.  
-Persistencia: `localStorage` key `spotship_locale`.  
+Persistencia: `localStorage` key `flonkstack_locale`.  
 Detección automática del navegador en primer visita.
 
 Archivos de traducción:
@@ -486,9 +488,9 @@ Archivos de traducción:
 
 ## Repos relacionados
 
-- [spotship-pro](https://github.com/Hiulks/spotship-pro) — Esta plataforma
-- [spotship-middleware](https://github.com/Hiulks/spotship-middleware) — Webhook receiver
-- [spotship-agency-toolkit](https://github.com/Hiulks/spotship-agency-toolkit) — Scripts de agencia
+- [flonkstack-pro](https://github.com/Hiulks/flonkstack-pro) — Esta plataforma
+- [flonkstack-middleware](https://github.com/Hiulks/flonkstack-middleware) — Webhook receiver
+- [flonkstack-agency-toolkit](https://github.com/Hiulks/flonkstack-agency-toolkit) — Scripts de agencia
 
 ---
 
